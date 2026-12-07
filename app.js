@@ -104,7 +104,7 @@ function init(){
  function getWorker(){
   if(!workerPromise){
    if(!window.Tesseract)throw Error('Leitor indisponível');
-   const dir=new URL('./ocr/',document.baseURI);
+   const dir=new URL('./',document.baseURI);
    workerPromise=Tesseract.createWorker('por',1,{workerPath:new URL('worker.min.js',dir).href,langPath:dir.href,corePath:new URL('tesseract-core-simd-lstm.wasm.js',dir).href,workerBlobURL:false,cacheMethod:'none'}).catch(e=>{workerPromise=null;throw e;});
   }
   return workerPromise;
